@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f4f0e7"/><text x="50" y="63" font-family="Georgia,serif" font-size="44" fill="#8a5a2b" text-anchor="middle">YB</text></svg>
+</template>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0}
+body{background:#f4f0e7}
+a{color:#8a5a2b}
+a:hover{color:#6f4620}
+</style>
+</helmet>
+
+<div class="site" onClick="{{ spawn }}" style="position:relative;min-height:100vh;background:#f4f0e7;color:#2b2822;font-family:'EB Garamond',Georgia,serif;overflow-x:hidden">
+  <canvas ref="{{ lifeCanvas }}" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
+
+  <div style="position:relative;z-index:1;max-width:680px;margin:0 auto;padding:88px 32px 120px">
+    <div style="background:rgba(244,240,231,.66);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border:1px solid rgba(210,196,170,.55);border-radius:12px;padding:52px 56px 46px;font-size:18px;line-height:1.62">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <h1 style="margin:0;font-size:38px;font-weight:500;letter-spacing:-.01em">Yanda Bao</h1>
+        <span style="font-size:13px;color:#9a9182;font-style:italic">Seattle · robot learning</span>
+      </div>
+      <div style="display:flex;gap:15px;align-items:center;margin-top:14px">
+        <a href="https://github.com/yandaboa" title="GitHub" aria-label="GitHub" style="color:#7a7264;display:inline-flex" style-hover="color:#8a5a2b"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg></a>
+        <a href="https://x.com/BaoYanda" title="X" aria-label="X" style="color:#7a7264;display:inline-flex" style-hover="color:#8a5a2b"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a>
+        <a href="mailto:[email protected]" title="Email" aria-label="Email" style="color:#7a7264;display:inline-flex" style-hover="color:#8a5a2b"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg></a>
+      </div>
+      <div style="height:1px;background:#ddd6c6;margin:20px 0 26px"></div>
+
+      <p style="margin:0 0 16px">I study CS and math at the University of Washington, where I do robot learning research at the <a href="https://weirdlab.cs.washington.edu/" style="text-decoration:none;border-bottom:1px solid #d9c3a6">WEIRD Lab</a>. Lately I’m thinking about in-context adaptation for sim-to-real and reinforcement learning for dexterous manipulation. I’m broadly interested in continual learning, helpful inductive biases for generalization, and pre-training for adaptation.</p>
+      <p style="margin:0 0 16px">Previously I interned at Roblox, working on mobile UX. Before that I used to compete in competitive math and programming, and served my time in court for Mock Trial. In my spare time I read strong opinions about the world, keep a soft spot for philosophy, run, and play soccer<span onClick="{{ toggleA }}" style="cursor:pointer;color:#8a5a2b;font-size:14px;vertical-align:super">†</span>.</p>
+      <p style="margin:0;overflow:hidden;transition:.3s;max-height:{{ eggAHeight }};opacity:{{ eggAOpacity }}"><span style="font-style:italic;color:#9a9182;font-size:15px">† winger by trade.</span></p>
+
+      <blockquote style="margin:36px 0 0;font-style:italic;color:#6b6558;font-size:17px;line-height:1.5;border-left:2px solid #d9c3a6;padding-left:16px">“Man realizes himself as truly human only by seeking, beyond himself, an aim of liberation.”<span style="display:block;font-style:normal;font-size:13px;color:#b0a893;margin-top:6px">— Sartre, abridged</span></blockquote>
+
+      <h2 style="font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#b0a893;font-weight:500;margin:36px 0 12px;font-family:system-ui,sans-serif">Research</h2>
+      <ul style="list-style:none;margin:0;padding:0">
+        <li style="margin-bottom:13px"><a href="https://arxiv.org/abs/2510.19818" style="text-decoration:none;border-bottom:1px solid transparent" style-hover="border-bottom:1px solid #8a5a2b">Semantic World Models</a><br><span style="color:#b0a893;font-size:14px">Berg, Zhu, <span style="color:#6b6558">Bao</span>, Durugkar, Gupta · <span style="color:#8a5a2b">Spotlight</span>, SemRob Workshop @ RSS 2026</span></li>
+        <li style="margin-bottom:13px"><a href="https://arxiv.org/abs/2507.21533" style="text-decoration:none;border-bottom:1px solid transparent" style-hover="border-bottom:1px solid #8a5a2b">Model Predictive Adversarial Imitation Learning for Planning from Observation</a><br><span style="color:#b0a893;font-size:14px">Han, <span style="color:#6b6558">Bao</span>, et al. · ICLR 2026 · <span style="color:#8a5a2b">Best Paper Finalist</span>, Resource-Rational Robot Learning Workshop @ CoRL 2025</span></li>
+        <li style="margin-bottom:9px"><a href="https://arxiv.org/abs/2502.07380" style="text-decoration:none;border-bottom:1px solid transparent" style-hover="border-bottom:1px solid #8a5a2b">Wheeled Lab: Modern Sim2Real for Low-cost, Open-source Wheeled Robotics</a><br><span style="color:#b0a893;font-size:14px">Han, Shah, Rajagopal, <span style="color:#6b6558">Bao</span>, et al. · CoRL 2025 · <a href="https://blogs.nvidia.com/blog/national-robotics-week-2025/#wheeled-lab" style="text-decoration:none;border-bottom:1px solid #d9c3a6">featured by NVIDIA</a></span></li>
+      </ul>
+
+    </div>
+
+    <p style="text-align:center;font-style:italic;font-size:13px;color:#a99f88;margin:22px 0 0">click anywhere — you’ll spawn a little life. it evolves on its own.</p>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { eggA: false };
+  constructor(props) {
+    super(props);
+    this.canvasRef = React.createRef();
+    this.cell = 18;
+    this.onResize = this.onResize.bind(this);
+  }
+  componentDidMount() {
+    this.setup();
+    this.seed(0.045);
+    this.draw();
+    this.timer = setInterval(() => { this.step(); this.draw(); }, 150);
+    window.addEventListener("resize", this.onResize);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+    clearTimeout(this.rt);
+    window.removeEventListener("resize", this.onResize);
+  }
+  setup() {
+    const c = this.canvasRef.current;
+    if (!c) return;
+    const dpr = window.devicePixelRatio || 1;
+    const w = window.innerWidth, h = window.innerHeight;
+    this.w = w; this.h = h;
+    c.width = w * dpr; c.height = h * dpr;
+    this.ctx = c.getContext("2d");
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.cols = Math.ceil(w / this.cell);
+    this.rows = Math.ceil(h / this.cell);
+    if (!this.grid || this.grid.length !== this.cols * this.rows) {
+      this.grid = new Uint8Array(this.cols * this.rows);
+    }
+  }
+  seed(p) {
+    for (let i = 0; i < this.grid.length; i++) this.grid[i] = Math.random() < p ? 1 : 0;
+  }
+  step() {
+    const { cols, rows, grid } = this;
+    const next = new Uint8Array(cols * rows);
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        let n = 0;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            if (!dx && !dy) continue;
+            const nx = (x + dx + cols) % cols;
+            const ny = (y + dy + rows) % rows;
+            n += grid[ny * cols + nx];
+          }
+        }
+        const alive = grid[y * cols + x];
+        next[y * cols + x] = (alive && (n === 2 || n === 3)) || (!alive && n === 3) ? 1 : 0;
+      }
+    }
+    this.grid = next;
+  }
+  draw() {
+    if (!this.ctx) return;
+    const { ctx, cols, rows, grid, cell } = this;
+    ctx.clearRect(0, 0, this.w, this.h);
+    ctx.fillStyle = "rgba(138,90,43,0.19)";
+    const s = cell * 0.66, o = (cell - s) / 2, r = 2;
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        if (!grid[y * cols + x]) continue;
+        const px = x * cell + o, py = y * cell + o;
+        ctx.beginPath();
+        ctx.roundRect(px, py, s, s, r);
+        ctx.fill();
+      }
+    }
+  }
+  stamp(cx, cy) {
+    // r-pentomino: chaotic, long-lived
+    const cells = [[1,0],[2,0],[0,1],[1,1],[1,2]];
+    for (const [dx, dy] of cells) {
+      const x = (cx + dx - 1 + this.cols) % this.cols;
+      const y = (cy + dy - 1 + this.rows) % this.rows;
+      this.grid[y * this.cols + x] = 1;
+    }
+  }
+  onResize() {
+    clearTimeout(this.rt);
+    this.rt = setTimeout(() => { this.grid = null; this.setup(); this.seed(0.045); this.draw(); }, 200);
+  }
+  renderVals() {
+    const on = this.state.eggA;
+    return {
+      lifeCanvas: this.canvasRef,
+      spawn: (e) => {
+        if (!this.canvasRef.current) return;
+        const cx = Math.floor(e.clientX / this.cell);
+        const cy = Math.floor(e.clientY / this.cell);
+        this.stamp(cx, cy);
+        this.draw();
+      },
+      toggleA: () => this.setState(s => ({ eggA: !s.eggA })),
+      eggAHeight: on ? "3em" : "0px",
+      eggAOpacity: on ? "1" : "0",
+    };
+  }
+}
+</script>
+</body>
+</html>

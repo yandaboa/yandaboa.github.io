@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yanda Bao</title>
+  <meta name="description" content="Yanda Bao — CS &amp; math at the University of Washington, robot learning research at the WEIRD Lab.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Social preview -->
+  <meta property="og:title" content="Yanda Bao">
+  <meta property="og:description" content="CS & math at the University of Washington, robot learning research at the WEIRD Lab.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f4f0e7;
+      --ink: #2b2822;
+      --accent: #8a5a2b;
+      --accent-dark: #6f4620;
+      --muted: #9a9182;
+      --faint: #b0a893;
+      --line: #d9c3a6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-dark); }
+
+    .site { position: relative; min-height: 100vh; }
+
+    /* Game-of-Life canvas background */
+    #life {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 88px 32px 120px;
+    }
+
+    .card {
+      background: rgba(244, 240, 231, .66);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border: 1px solid rgba(210, 196, 170, .55);
+      border-radius: 12px;
+      padding: 52px 56px 46px;
+      font-size: 18px;
+      line-height: 1.62;
+    }
+
+    .head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .head h1 {
+      font-size: 38px;
+      font-weight: 500;
+      letter-spacing: -.01em;
+    }
+    .head .loc {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .socials {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .socials a {
+      color: #7a7264;
+      display: inline-flex;
+      transition: color .2s;
+    }
+    .socials a:hover { color: var(--accent); }
+
+    .rule { height: 1px; background: #ddd6c6; margin: 20px 0 26px; }
+
+    .card p { margin: 0 0 16px; }
+    .card p:last-child { margin-bottom: 0; }
+
+    .u-link { text-decoration: none; border-bottom: 1px solid var(--line); }
+
+    /* Easter-egg dagger + reveal */
+    .egg {
+      cursor: pointer;
+      color: var(--accent);
+      font-size: 14px;
+      vertical-align: super;
+    }
+    .egg-reveal {
+      overflow: hidden;
+      transition: .3s;
+      max-height: 0;
+      opacity: 0;
+    }
+    .egg-reveal.open { max-height: 3em; opacity: 1; }
+    .egg-reveal span {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    blockquote {
+      margin: 36px 0 0;
+      font-style: italic;
+      color: #6b6558;
+      font-size: 17px;
+      line-height: 1.5;
+      border-left: 2px solid var(--line);
+      padding-left: 16px;
+    }
+    blockquote cite {
+      display: block;
+      font-style: normal;
+      font-size: 13px;
+      color: var(--faint);
+      margin-top: 6px;
+    }
+
+    h2.section {
+      font-size: 14px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 500;
+      margin: 36px 0 12px;
+      font-family: system-ui, sans-serif;
+    }
+
+    .research { list-style: none; }
+    .research li { margin-bottom: 13px; }
+    .research li:last-child { margin-bottom: 9px; }
+    .research .paper {
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .research .paper:hover { border-bottom: 1px solid var(--accent); }
+    .research .meta { color: var(--faint); font-size: 14px; }
+    .research .meta .name { color: #6b6558; }
+    .research .meta .award { color: var(--accent); }
+
+    .footnote {
+      text-align: center;
+      font-style: italic;
+      font-size: 13px;
+      color: #a99f88;
+      margin: 22px 0 0;
+    }
+
+    @media (max-width: 560px) {
+      .wrap { padding: 56px 18px 90px; }
+      .card { padding: 34px 26px 30px; font-size: 17px; }
+      .head h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <canvas id="life"></canvas>
+
+    <div class="wrap">
+      <div class="card">
+        <div class="head">
+          <h1>Yanda Bao</h1>
+          <span class="loc">Seattle · robot learning</span>
+        </div>
+
+        <div class="socials">
+          <a href="https://github.com/yandaboa" title="GitHub" aria-label="GitHub">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+          </a>
+          <a href="https://x.com/BaoYanda" title="X" aria-label="X">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+          </a>
+          <a href="mailto:yandabao@uw.edu" title="Email" aria-label="Email">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
+          </a>
+        </div>
+
+        <div class="rule"></div>
+
+        <p>I study CS and math at the University of Washington, where I do robot learning research at the <a class="u-link" href="https://weirdlab.cs.washington.edu/">WEIRD Lab</a>. Lately I&rsquo;m thinking about in-context adaptation for sim-to-real and reinforcement learning for dexterous manipulation. I&rsquo;m broadly interested in continual learning, helpful inductive biases for generalization, and pre-training for adaptation.</p>
+
+        <p>Previously I interned at Roblox, working on mobile UX. Before that I used to compete in competitive math and programming, and served my time in court for Mock Trial. In my spare time I read strong opinions about the world, keep a soft spot for philosophy, run, and play soccer<span class="egg" id="egg">&dagger;</span>.</p>
+
+        <p class="egg-reveal" id="eggReveal"><span>&dagger; winger by trade.</span></p>
+
+        <blockquote>
+          &ldquo;Man realizes himself as truly human only by seeking, beyond himself, an aim of liberation.&rdquo;
+          <cite>&mdash; Sartre, abridged</cite>
+        </blockquote>
+
+        <h2 class="section">Research</h2>
+        <ul class="research">
+          <li>
+            <a class="paper" href="https://arxiv.org/abs/2510.19818">Semantic World Models</a><br>
+            <span class="meta">Berg, Zhu, <span class="name">Bao</span>, Durugkar, Gupta · <span class="award">Spotlight</span>, SemRob Workshop @ RSS 2026</span>
+          </li>
+          <li>
+            <a class="paper" href="https://arxiv.org/abs/2507.21533">Model Predictive Adversarial Imitation Learning for Planning from Observation</a><br>
+            <span class="meta">Han, <span class="name">Bao</span>, et al. · ICLR 2026 · <span class="award">Best Paper Finalist</span>, Resource-Rational Robot Learning Workshop @ CoRL 2025</span>
+          </li>
+          <li>
+            <a class="paper" href="https://arxiv.org/abs/2502.07380">Wheeled Lab: Modern Sim2Real for Low-cost, Open-source Wheeled Robotics</a><br>
+            <span class="meta">Han, Shah, Rajagopal, <span class="name">Bao</span>, et al. · CoRL 2025 · <a class="u-link" href="https://blogs.nvidia.com/blog/national-robotics-week-2025/#wheeled-lab">featured by NVIDIA</a></span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="footnote">click anywhere &mdash; you&rsquo;ll spawn a little life. it evolves on its own.</p>
+    </div>
+  </div>
+
+  <script src="life.js"></script>
+</body>
+</html>
