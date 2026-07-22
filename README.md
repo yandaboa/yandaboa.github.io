@@ -59,3 +59,24 @@ root as your top-level user site automatically.
 
 Add a file named `CNAME` containing just your domain (e.g. `yandabao.com`),
 push, then point your DNS at GitHub Pages per their docs.
+
+## Analytics
+
+Visit tracking uses [GoatCounter](https://www.goatcounter.com) — free for
+personal use, no cookies, no consent banner. The snippet lives just before
+`</body>` in `index.html`.
+
+One-time setup:
+
+1. Sign up at <https://www.goatcounter.com/signup> and pick the site code
+   `yandabao` (so it matches the snippet). If that code is taken, choose
+   another and update the `data-goatcounter` URL in `index.html` to match.
+2. Push. Once the site is live, your stats dashboard is at
+   `https://yandabao.goatcounter.com` (login required by default).
+
+Notes:
+- It counts real page loads, so you won't see numbers until the site is
+  deployed and someone (including you) visits.
+- Your own visits are included by default. To exclude them, add
+  `#toggle-goatcounter` to the site URL once in each browser you use, or filter
+  by IP in the dashboard settings.
