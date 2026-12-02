@@ -1,0 +1,279 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Poly-EPO Lineage Timeline</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a to-scale calendar strip on top, then one dated entry per phase hanging off a vertical rail. */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #17202c;
+  --muted: #5a6677;
+  --line: #d5dbe4;
+  --accent: #2b55c7;
+  --accent-soft: #dfe7fb;
+  --good: #1c7a52;   --good-bg: #dcf1e6;
+  --warn: #8a5a00;   --warn-bg: #fbecc8;
+  --bad: #a8322b;    --bad-bg: #f9dedb;
+  --idle: #4c5868;   --idle-bg: #e4e8ee;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161d; --surface: #19202a; --ink: #e6ebf2; --muted: #9aa6b7; --line: #2c3644;
+    --accent: #7fa0f5; --accent-soft: #223258;
+    --good: #6fd0a2; --good-bg: #15382a;
+    --warn: #e8be62; --warn-bg: #3d2f0e;
+    --bad: #f0928b;  --bad-bg: #44201d;
+    --idle: #aab4c2; --idle-bg: #262f3b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #19202a; --ink: #e6ebf2; --muted: #9aa6b7; --line: #2c3644;
+  --accent: #7fa0f5; --accent-soft: #223258;
+  --good: #6fd0a2; --good-bg: #15382a;
+  --warn: #e8be62; --warn-bg: #3d2f0e;
+  --bad: #f0928b;  --bad-bg: #44201d;
+  --idle: #aab4c2; --idle-bg: #262f3b;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 4rem;
+}
+.wrap { max-width: 60rem; margin: 0 auto; display: flex; flex-direction: column; gap: 2.5rem; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 1.9rem; font-weight: 600; }
+h2 { font-size: 1.05rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+h3 { font-size: 1.25rem; font-weight: 600; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 65ch; margin-top: 0.6rem; }
+code { font-family: var(--mono); font-size: 0.86em; overflow-wrap: anywhere; }
+
+/* calendar strip */
+.strip { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.1rem 1.1rem 0.8rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.row { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0.75rem; align-items: center; }
+.row .name { font-size: 0.85rem; color: var(--ink); }
+.track { display: grid; grid-template-columns: repeat(35, minmax(0, 1fr)); height: 14px; background:
+  linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / calc(100% / 5) 100%; }
+.bar { background: var(--accent); border-radius: 3px; min-width: 6px; }
+.bar.open { background: repeating-linear-gradient(135deg, var(--accent) 0 4px, var(--accent-soft) 4px 8px); }
+.axis { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0.75rem; }
+.ticks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+.note { font-size: 0.8rem; color: var(--muted); }
+
+/* entries */
+.rail { display: flex; flex-direction: column; }
+.entry { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 1.5rem; }
+.when { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); padding-top: 0.25rem; text-align: right; font-variant-numeric: tabular-nums; }
+.what { border-left: 2px solid var(--line); padding: 0 0 2.25rem 1.5rem; position: relative; min-width: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+.what::before { content: ""; position: absolute; left: -7px; top: 0.4rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); box-sizing: border-box; }
+.entry:last-child .what { padding-bottom: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.75rem; }
+.chip { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.03em; padding: 0.12rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+.chip.good { color: var(--good); background: var(--good-bg); }
+.chip.warn { color: var(--warn); background: var(--warn-bg); }
+.chip.bad { color: var(--bad); background: var(--bad-bg); }
+.chip.idle { color: var(--idle); background: var(--idle-bg); }
+.setup { color: var(--muted); font-size: 0.9rem; max-width: 65ch; }
+.what ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; max-width: 68ch; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; min-width: 100%; }
+th, td { text-align: left; padding: 0.35rem 0.9rem 0.35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 0.76rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+td.n, th.n { text-align: right; padding-right: 1.1rem; white-space: nowrap; }
+tr.hl td { font-weight: 600; }
+.files { font-size: 0.8rem; color: var(--muted); }
+
+.gaps { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.1rem 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.gaps ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; max-width: 70ch; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .row, .axis { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .axis > span:first-child { display: none; }
+  .entry { grid-template-columns: minmax(0, 1fr); }
+  .when { text-align: left; padding: 0 0 0.3rem 1.6rem; }
+  .what { padding-left: 1.1rem; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Poly-EPO lineage, Oct–Nov 2026</h1>
+    <p class="lede">Every run and eval that grew out of the Poly-EPO math-reasoning repro, in order. Numbers are copied from the repo's reports and metric files. Every RL result is a single seed.</p>
+  </header>
+
+  <section class="strip" aria-label="Calendar of phases, to scale">
+    <div class="row"><span class="name">1 · Poly-EPO repro</span><div class="track"><div class="bar" style="grid-column: 1 / 8"></div></div></div>
+    <div class="row"><span class="name">2 · Zero-shot protocols</span><div class="track"><div class="bar" style="grid-column: 8 / 9"></div></div></div>
+    <div class="row"><span class="name">3 · Async + s³ messaging</span><div class="track"><div class="bar" style="grid-column: 10 / 18"></div></div></div>
+    <div class="row"><span class="name">4 · Judged-diversity RL</span><div class="track"><div class="bar" style="grid-column: 10 / 23"></div></div></div>
+    <div class="row"><span class="name">5 · Judge-free MARL</span><div class="track"><div class="bar" style="grid-column: 22 / 29"></div></div></div>
+    <div class="row"><span class="name">6 · Maze toy task</span><div class="track"><div class="bar" style="grid-column: 35 / 36"></div></div></div>
+    <div class="row"><span class="name">7 · s³ tree exploration</span><div class="track"><div class="bar open" style="grid-column: 35 / 36"></div></div></div>
+    <div class="axis"><span></span><div class="ticks"><span>Oct 27</span><span>Nov 3</span><span>Nov 10</span><span>Nov 17</span><span>Nov 24 → 30</span></div></div>
+    <p class="note">One column per day; gridlines every 7 days. The repro's start date is approximate (late October). Hatched means started, no results yet.</p>
+  </section>
+
+  <section class="rail">
+
+    <article class="entry">
+      <div class="when">late Oct – Nov 2</div>
+      <div class="what">
+        <div class="head"><h3>1 · Poly-EPO repro</h3><span class="chip good">Reproduced</span></div>
+        <p class="setup">Qwen3-4B-Base on Polaris-53K, Poly-EPO vs Dr.GRPO, on a 4x MI355X node. Validation at temperature 1.</p>
+        <div class="tbl"><table>
+          <tr><th>Checkpoint</th><th class="n">MATH-500 mean@16</th><th class="n">MATH-500 pass@16</th><th class="n">MATH-500 pass@128</th><th class="n">BeyondAIME pass@128</th></tr>
+          <tr><td>Base</td><td class="n">0.395</td><td class="n">0.866</td><td class="n">0.964</td><td class="n">0.37</td></tr>
+          <tr class="hl"><td>Poly-EPO, step 850 (clean rerun)</td><td class="n">0.744</td><td class="n">0.907</td><td class="n">0.962</td><td class="n">0.28</td></tr>
+          <tr><td>Dr.GRPO, step 850</td><td class="n">0.767</td><td class="n">0.881</td><td class="n">0.932</td><td class="n">0.22</td></tr>
+        </table></div>
+        <ul>
+          <li>Poly-EPO gives up a little single-sample accuracy and keeps more coverage at large k.</li>
+          <li>The first Poly-EPO run degraded from about step 400 (0.555 mean@16 by step 850). The cause was the aiter rollout kernels; it was redone from step 350 without them.</li>
+          <li>Step time went from 210–225 s to 141–149 s.</li>
+        </ul>
+        <p class="files"><code>node_archive/RESULTS.md</code> · <code>passk_sweep.json</code> · <code>AITER_ROLLOUT_BUG.md</code> · <code>POLYEPO_OPTIMIZATION.md</code></p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="when">Nov 3</div>
+      <div class="what">
+        <div class="head"><h3>2 · Zero-training communication protocols</h3><span class="chip good">Clear signal</span></div>
+        <p class="setup">Seven protocols, teams of 8, six models from Qwen3-4B-Base to Qwen3.5-9B, on MATH-500 and AIME25. No training.</p>
+        <div class="tbl"><table>
+          <tr><th>Qwen3.5-4B, MATH-500</th><th class="n">Accuracy</th><th class="n">Clusters of 8</th><th class="n">Set score</th></tr>
+          <tr><td>Independent</td><td class="n">0.850</td><td class="n">1.47</td><td class="n">0.270</td></tr>
+          <tr class="hl"><td>Mid-solve insight sharing</td><td class="n">0.875</td><td class="n">2.50</td><td class="n">0.427</td></tr>
+          <tr><td>Coordinator assignment</td><td class="n">0.787</td><td class="n">3.63</td><td class="n">0.471</td></tr>
+          <tr><td>See answers, revise</td><td class="n">0.935</td><td class="n">1.59</td><td class="n">0.322</td></tr>
+        </table></div>
+        <ul>
+          <li>The Qwen3.5 family, base included, uses the tool format and reacts to teammates. The Qwen3 family and our Poly-EPO checkpoint do not.</li>
+          <li>A forced sequential board hurts: Poly-EPO step 500 pass@8 drops from 0.908 to 0.851.</li>
+        </ul>
+        <p class="files"><code>COMM_PROTOCOLS_REPORT.md</code> · <code>sync_comm_protocols.png</code> · <code>board_test.json</code></p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="when">Nov 5 – 12</div>
+      <div class="what">
+        <div class="head"><h3>3 · Async and s³ messaging, zero-shot</h3><span class="chip warn">Null result</span></div>
+        <p class="setup">Qwen3.5-4B with free-form messaging tools: our async protocol, then a reimplementation of the s³ swarm harness, then prompt ablations.</p>
+        <div class="tbl"><table>
+          <tr><th>MATH-500, teams of 8</th><th class="n">Accuracy</th><th class="n">Clusters of 8</th><th class="n">Messages / agent</th></tr>
+          <tr><td>Independent</td><td class="n">0.849</td><td class="n">1.55</td><td class="n">–</td></tr>
+          <tr><td>Async messaging</td><td class="n">0.863</td><td class="n">1.31</td><td class="n">2.6</td></tr>
+          <tr><td>s³ harness</td><td class="n">0.891</td><td class="n">1.30</td><td class="n">0.10</td></tr>
+          <tr><td>s³, minimal "coordinate" prompt</td><td class="n">0.893</td><td class="n">1.20</td><td class="n">0.93</td></tr>
+        </table></div>
+        <ul>
+          <li>Given freedom, the untrained model uses messages to converge on one answer. Accuracy holds; diversity drops.</li>
+          <li>An opening round before solving lifts clusters from 1.13 to 1.73 of 4 on the post-trained model, at a 2.6-point accuracy cost.</li>
+        </ul>
+        <p class="files"><code>COMM_PROTOCOLS_REPORT.md</code> §7–9 · <code>sync_comm/results/{node2,s3,pod,collab_eval,open_eval}</code></p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="when">Nov 5 – 17</div>
+      <div class="what">
+        <div class="head"><h3>4 · RL with messaging and a judged diversity reward</h3><span class="chip bad">Reward hacking found</span></div>
+        <p class="setup">Team reward = correctness × distinct approaches, with an LLM judge counting the approaches. Qwen3.5-4B, mostly teams of 4.</p>
+        <div class="tbl"><table>
+          <tr><th>Run</th><th>What changed</th><th class="n">Steps</th><th>Eval, first → last</th></tr>
+          <tr><td>Async RL</td><td>teams of 8, Poly-EPO set score</td><td class="n">50</td><td>set score 0.276 → 0.432, accuracy 0.88 → 0.94</td></tr>
+          <tr><td><code>s3team_A</code></td><td>s³ harness, team set score</td><td class="n">~182–210</td><td>clusters 1.18 → 1.23, accuracy 0.925 → 0.935</td></tr>
+          <tr><td>Run B</td><td>accuracy-only reward</td><td class="n">~164–205</td><td>clusters 1.19 → 1.06, messaging faded to 0.07 / agent</td></tr>
+          <tr><td><code>s3base_who</code></td><td>base model, opening round, old judge</td><td class="n">160</td><td>clusters 1.81 → 3.46, accuracy 0.76 → 0.90</td></tr>
+          <tr><td><code>s3v2_who</code></td><td>same, Qwen3.8-27B strict judge</td><td class="n">198</td><td>clusters 1.50 → 1.34, accuracy 0.75 → 0.89, messaging → 0</td></tr>
+        </table></div>
+        <ul>
+          <li><strong>The big diversity gain in <code>s3base_who</code> was a hack.</strong> Agents announced different approaches and computed the same thing. An independent check counted 1.88 executed methods per team where the judge said 3.38.</li>
+          <li><strong>Judge benchmark, 22 models × 4 prompts:</strong> the training judge was near chance (0.60 balanced accuracy). Qwen3.8-27B with a strict prompt reaches 0.76 and still splits about 40% of same-computation pairs.</li>
+          <li>With the stricter judge, the diversity gain disappeared and the agents stopped messaging.</li>
+          <li>The message audit of <code>s3team_A</code> found post-hoc answer sharing and no division of labour in any sampled team.</li>
+          <li>The async RL run was killed at step 50; its step-40 peak (0.486) has doubled response length, so that cluster count may be inflated.</li>
+        </ul>
+        <p class="files"><code>S3_MESSAGING_FINDINGS.md</code> · <code>sync_comm/judge_bench/REPORT.md</code> · <code>sync_comm/figures/</code> · <code>sync_comm/results/{rl,s3team_A,s3base_who,s3v2_who}</code></p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="when">Nov 17 – 23</div>
+      <div class="what">
+        <div class="head"><h3>5 · Judge-free MARL baselines</h3><span class="chip warn">Partial data</span></div>
+        <p class="setup">Does MARL without a diversity term collapse diversity or drift into answer copying? Reward is 1 if any teammate is correct; no judge in the loop.</p>
+        <div class="tbl"><table>
+          <tr><th><code>marl_any_s3</code> eval</th><th class="n">Step 0</th><th class="n">Step 50</th></tr>
+          <tr><td>Accuracy</td><td class="n">0.748</td><td class="n">0.892</td></tr>
+          <tr><td>Distinct answers per team</td><td class="n">1.62</td><td class="n">1.61</td></tr>
+          <tr><td>Messages / agent</td><td class="n">2.97</td><td class="n">0.01</td></tr>
+          <tr><td>Answer adoption</td><td class="n">0.06</td><td class="n">0.00</td></tr>
+        </table></div>
+        <ul>
+          <li>Only the seed-3 run has local data, and only steps 1–60 are valid. A GPU fault put NaN into the weights after that.</li>
+          <li>No copying appeared in 60 steps; the agents simply stopped talking. No judged diversity exists yet for this run.</li>
+        </ul>
+        <p class="files"><code>sync_comm/results/pod_sync/marl_any_s3/</code> · <code>sync_comm/results/marl_any_s3_hf/step60</code></p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="when">Nov 30</div>
+      <div class="what">
+        <div class="head"><h3>6 · Maze toy task</h3><span class="chip good">First look, one seed</span></div>
+        <p class="setup">Qwen3-1.7B, 4 agents, shared policy, no communication. Team success on 200 held-out mazes per split.</p>
+        <div class="tbl"><table>
+          <tr><th>Split</th><th class="n">Pretrained</th><th class="n">Team reward</th><th class="n">Poly</th><th class="n">Div</th></tr>
+          <tr><td>A · all exits (in distribution)</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr>
+          <tr class="hl"><td>A · one exit</td><td class="n">0.09</td><td class="n">0.09</td><td class="n">0.40</td><td class="n">0.32</td></tr>
+          <tr><td>A · branching 2</td><td class="n">0.29</td><td class="n">0.29</td><td class="n">0.69</td><td class="n">0.67</td></tr>
+          <tr><td>B · all exits (in distribution)</td><td class="n">0.52</td><td class="n">0.76</td><td class="n">0.99</td><td class="n">0.95</td></tr>
+          <tr class="hl"><td>B · addition exits blocked</td><td class="n">0.25</td><td class="n">0.41</td><td class="n">0.14</td><td class="n">0.91</td></tr>
+        </table></div>
+        <ul>
+          <li>Diversity-trained teams transfer to sparse and reshaped mazes; team reward alone does not move off the pretrained policy in A.</li>
+          <li><strong>The learned diversity is uniform random branch choice</strong>, not agent-indexed coordination. A scripted random team gets 0.39 on one exit.</li>
+          <li>Poly in B (distinct dead ends, shown above) learned to exploit the easy addition branch, hence 0.14 when it is blocked.</li>
+          <li>Poly's diversity in A relied on rejected tool calls under the strict parser. Entropy and temperature controls have not been run.</li>
+        </ul>
+        <p class="files"><code>sync_comm/graph_marl/RESULTS.md</code> · <code>sync_comm/results/graph_marl/fig_id_vs_ood.png</code></p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="when">Nov 30</div>
+      <div class="what">
+        <div class="head"><h3>7 · s³ tree exploration with SFT</h3><span class="chip idle">No results yet</span></div>
+        <p class="setup">A reimplementation of the s³ paper's decentralised tree-exploration task: scripted expert demos, SFT on Qwen3-1.7B, then evals with and without communication. Demos are built (512 social training episodes); no training or eval output is in the repo yet.</p>
+        <p class="files"><code>sync_comm/s3_explore/</code></p>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="gaps">
+    <h2>What is missing</h2>
+    <ul>
+      <li><strong>MARL seeds 1 and 2</strong> (any-correct and the length-penalised arm): no local results, and the pods' volumes are gone.</li>
+      <li><strong>Early s³ RL runs, Nov 7–10:</strong> only timing rows survive.</li>
+      <li><strong>Raw transcripts of the Nov 3 protocol eval:</strong> they lived on the retired node; scores and audits are local.</li>
+      <li><strong>Poly-EPO and Dr.GRPO checkpoints:</strong> not kept when the node was retired.</li>
+      <li><strong>Seeds:</strong> every RL result here is one seed.</li>
+    </ul>
+  </section>
+</div>
+
+</body></html>
